@@ -1,0 +1,214 @@
+{
+	"info": {
+		"_postman_id": "linkedin-insights-api",
+		"name": "LinkedIn Insights Microservice",
+		"description": "API collection for LinkedIn Insights Microservice",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Pages",
+			"item": [
+				{
+					"name": "Get Page by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/pages/deepsolv?force_refresh=false",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"pages",
+								"deepsolv"
+							],
+							"query": [
+								{
+									"key": "force_refresh",
+									"value": "false",
+									"description": "Force refresh by scraping again"
+								}
+							]
+						},
+						"description": "Get page details by page_id. If page is not in DB, it will be scraped automatically."
+					},
+					"response": []
+				},
+				{
+					"name": "Search Pages",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/pages/?name=tech&industry=Technology&min_followers=10000&max_followers=50000&page=1&page_size=10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"pages",
+								""
+							],
+							"query": [
+								{
+									"key": "name",
+									"value": "tech",
+									"description": "Search by page name (similar search)"
+								},
+								{
+									"key": "industry",
+									"value": "Technology",
+									"description": "Filter by industry"
+								},
+								{
+									"key": "min_followers",
+									"value": "10000",
+									"description": "Minimum follower count"
+								},
+								{
+									"key": "max_followers",
+									"value": "50000",
+									"description": "Maximum follower count"
+								},
+								{
+									"key": "page",
+									"value": "1",
+									"description": "Page number"
+								},
+								{
+									"key": "page_size",
+									"value": "10",
+									"description": "Items per page"
+								}
+							]
+						},
+						"description": "Search pages with filters: name, industry, follower count range"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Page Followers",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/pages/deepsolv/followers?page=1&page_size=10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"pages",
+								"deepsolv",
+								"followers"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1",
+									"description": "Page number"
+								},
+								{
+									"key": "page_size",
+									"value": "10",
+									"description": "Items per page"
+								}
+							]
+						},
+						"description": "Get list of followers/following of a given page"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Posts",
+			"item": [
+				{
+					"name": "Get Recent Posts",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/posts/deepsolv/recent?limit=15",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"posts",
+								"deepsolv",
+								"recent"
+							],
+							"query": [
+								{
+									"key": "limit",
+									"value": "15",
+									"description": "Number of recent posts (1-25)"
+								}
+							]
+						},
+						"description": "Get recent 10-15 posts of a page"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Health",
+			"item": [
+				{
+					"name": "Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/health",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"health"
+							]
+						},
+						"description": "Health check endpoint"
+					},
+					"response": []
+				},
+				{
+					"name": "Root",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								""
+							]
+						},
+						"description": "Root endpoint"
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000",
+			"type": "string"
+		}
+	]
+}
+
+
